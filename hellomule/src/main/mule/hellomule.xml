@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="68a89bdd-b0b5-41d7-8952-89c592908eab" >
+		<http:listener-connection host="localhost" port="8081" />
+	</http:listener-config>
+	<flow name="hellomuleFlow" doc:id="42a5e71e-5f97-48dd-84cb-f46ddb0099c0" >
+		<http:listener doc:name="Listener" doc:id="d01a6805-4c97-44e7-9408-b82b93b8a54b" config-ref="HTTP_Listener_config" path="/hellomule"/>
+		<set-payload value='"Hello Mule!"' doc:name="Set Payload" doc:id="aa934138-bccb-4db1-87ce-8814098ab38e" />
+		<logger level="INFO" doc:name="Logger" doc:id="f1dac2b6-3bb8-49cd-bd00-dff48b3589d0" message="#[attributes.requestPath]"/>
+	</flow>
+</mule>
